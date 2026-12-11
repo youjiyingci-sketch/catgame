@@ -1,0 +1,116 @@
+<html>
+
+<head>
+    <title>helloworld</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="mid.css">
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+    <script src="mid.js" defer></script>
+    <script src="bg.js" defer></script>
+    <script src="game.js" defer></script>
+
+
+</head>
+
+<body>
+    <div id="select-screen">
+        <div class="dashboard">
+            <h3 id="student">又吉映慈</h3>
+            <div class="control-panel">
+                <h1 id="title">好きなnekoを選んでね！</h1>
+                <p id="title2">名前を入力してください</p>
+
+                <!-- 單選按鈕 -->
+                <div class="row radio-group">
+                    <span id="lang-label">語音導覽：</span>
+
+                    <input type="radio" id="lang-jp" name="lang" checked>
+                    <label for="lang-jp">日文</label>
+
+                    <input type="radio" id="lang-tw" name="lang">
+                    <label for="lang-tw">中文</label>
+
+                    <input type="radio" id="lang-en" name="lang">
+                    <label for="lang-en">英文</label>
+                </div>
+
+                <!-- 色彩選擇與數值滑桿 -->
+                <div class="row">
+                    <input type="color" id="myColor" value="#000000">
+                    <input type="range" id="scaleRange" min="1" max="50" value="25">
+                </div>
+
+                <div class="row">
+                    <input type="text" id="name" placeholder="輸入內容...">
+                    <select id="modeSelect">
+                        <option value="" disabled selected>世代を選んでね</option>
+                        <option value="gen1">第1世代</option>
+                        <option value="gen2">第2世代 </option>
+
+                    </select>
+                </div>
+
+                <div class="my-box">
+                    <p id="box1">
+                        <span class="poke-name">neko1</span>
+                        <img id="poke-img1" src="neko1.png" width="200" height="170">
+                    </p>
+                    <p id="box2">
+                        <span class="poke-name">neko2</span>
+                        <img id="poke-img2" src="neko2.png" width="200" height="170">
+                    </p>
+                    <p id="box3">
+                        <span class="poke-name">neko3</span>
+                        <img id="poke-img3" src="neko3.png" width="200" height="170">
+                    </p>
+
+                </div>
+
+                <h1 id="partner-title">あなたのパートナーは？</h1>
+                <div class="partner">
+                    <p id="partner1">
+                        <span class="poke-name"></span>
+                        <img id="poke-img" src="" width="220" height="220">
+                    </p>
+
+                </div>
+
+
+                <button class="action-btn" onclick="jump()">START GAME</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ゲーム画面（最初は非表示） -->
+    <div id="game-screen" class="hidden">
+        <div id="p5-bg"></div>
+        <h2 id="game-greeting"></h2>
+
+        <!-- 難易度選択 -->
+        <div id="difficulty-panel">
+            <p id="diff-title">難易度をえらんでね</p>
+            <button class="diff-btn" data-level="easy">簡単</button>
+            <button class="diff-btn" data-level="normal">普通</button>
+            <button class="diff-btn" data-level="hard">難しい</button>
+        </div>
+
+        <!-- プレイ画面 -->
+        <div id="play-panel" class="hidden">
+            <div id="canvas-wrap">
+                <canvas id="game-canvas" width="1200" height="600"></canvas>
+                <div id="overlay">
+                    <p id="game-message"></p>
+                    <button id="retry-btn" class="hidden">もう一度</button>
+                </div>
+            </div>
+            <div id="controls">
+                <span id="ctrl1">スペースで攻撃！ 5ポイントで必殺技！</span>
+                <span id="ctrl2">移動：矢印キー / WASD　攻撃：スペース　必殺技：Xキー（ポイント5以上）</span>
+            </div>
+        </div>
+
+        <button id="back-btn">もどる</button>
+    </div>
+</body>
+
+</html>
